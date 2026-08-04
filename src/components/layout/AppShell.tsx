@@ -13,7 +13,6 @@ export const AppShell: React.FC = () => {
         <Outlet />
       </main>
 
-      <SessionOverlay />
       <MobileNav />
     </div>
   );

@@ -1,19 +1,16 @@
 import React, { useState } from 'react';
 import { useUserStore } from '../stores/useUserStore';
 import { useHardwareStore } from '../stores/useHardwareStore';
-import { audioCoach } from '../services/audioCoaching';
-import { User, Shield, Volume2, Save, Check } from 'lucide-react';
+import { Save, Check } from 'lucide-react';
 
 export const ProfileView: React.FC = () => {
   const { user, updateUser } = useUserStore();
   const { config } = useHardwareStore();
   const [name, setName] = useState(user.name);
-  const [volume, setVolume] = useState(90);
   const [saved, setSaved] = useState(false);
 
   const handleSave = () => {
     updateUser({ name });
-    audioCoach.setVolume(volume / 100);
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };
@@ -61,23 +58,6 @@ export const ProfileView: React.FC = () => {
                 className="w-full bg-surface border border-border/40 rounded-xl p-3 text-text-muted font-mono text-xs cursor-not-allowed"
               />
             </div>
-          </div>
-
-          <div className="bg-background/80 p-5 rounded-2xl border border-border/60 space-y-3">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-mono font-bold text-text-primary uppercase flex items-center gap-2">
-                <Volume2 className="w-4 h-4 text-primary" /> AUDIO COACH VOICE VOLUME
-              </label>
-              <span className="text-xs font-mono font-bold text-primary">{volume}%</span>
-            </div>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={volume}
-              onChange={(e) => setVolume(Number(e.target.value))}
-              className="w-full accent-primary"
-            />
           </div>
 
           <div className="bg-background/80 p-5 rounded-2xl border border-border/60 space-y-3">

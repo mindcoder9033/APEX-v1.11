@@ -1,5 +1,4 @@
 import { TelemetryData, TrafficLightMetrics, CoachingCue, Session } from '../types';
-import { audioCoach } from './audioCoaching';
 
 export interface TelemetryListener {
   onTelemetryUpdate: (data: TelemetryData) => void;
@@ -157,7 +156,6 @@ class TelemetryEngine {
         severity: 'info',
       };
       this.listener.onCoachingCue(cue);
-      audioCoach.speak(cue.text);
     } else if (phase > 0.48 && phase < 0.52 && telemetry.throttle > 20) {
       const cue: CoachingCue = {
         id: `cue-${Date.now()}`,
@@ -167,7 +165,6 @@ class TelemetryEngine {
         severity: 'success',
       };
       this.listener.onCoachingCue(cue);
-      audioCoach.speak(cue.text);
     } else if (metrics.apexSpeed === 'red' && phase > 0.4 && phase < 0.45) {
       const cue: CoachingCue = {
         id: `cue-${Date.now()}`,
@@ -177,7 +174,6 @@ class TelemetryEngine {
         severity: 'warning',
       };
       this.listener.onCoachingCue(cue);
-      audioCoach.speak(cue.text);
     }
   }
 }

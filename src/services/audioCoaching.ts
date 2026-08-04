@@ -36,28 +36,9 @@ class AudioCoachingService {
     }
   }
 
-  public speak(message: string, priority: boolean = false) {
-    if (this.isMuted || !this.synth) return;
-
-    const now = Date.now();
-    if (!priority && now - this.lastSpokenTime < this.minIntervalMs) {
-      return; // Skip non-priority cue if spoken too recently
-    }
-
-    if (priority) {
-      this.synth.cancel(); // Interrupt existing non-urgent speech
-    }
-
-    const utterance = new SpeechSynthesisUtterance(message);
-    if (this.voice) {
-      utterance.voice = this.voice;
-    }
-    utterance.rate = 1.05; // Slightly authoritative, brisk pace
-    utterance.pitch = 0.95; // Calm, grounded tone
-    utterance.volume = this.volume;
-
-    this.lastSpokenTime = now;
-    this.synth.speak(utterance);
+  public speak(_message: string, _priority: boolean = false) {
+    // Voice guidance disabled
+    return;
   }
 
   public setMute(muted: boolean) {
