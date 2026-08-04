@@ -4,7 +4,8 @@ import { useCurriculumStore } from '../stores/useCurriculumStore';
 import { useUserStore } from '../stores/useUserStore';
 import { useSessionStore } from '../stores/useSessionStore';
 import { CircuitView } from '../components/curriculum/CircuitView';
-import { Play, CheckCircle2, BookOpen, Car, MapPin, Clock, Lock } from 'lucide-react';
+import { Module1Overview } from '../components/curriculum/Module1Overview';
+import { Play, CheckCircle2, BookOpen, Car, MapPin, Clock } from 'lucide-react';
 import { Session } from '../types';
 
 export const CurriculumView: React.FC = () => {
@@ -39,6 +40,12 @@ export const CurriculumView: React.FC = () => {
         completedSessionIds={user.completedSessions}
         onSelectModule={setActiveModule}
       />
+
+      {/* Module 1 Dedicated Phase Timeline & Physics Lab */}
+      {activeModule.id === 1 && (
+        <Module1Overview module={activeModule} completedSessions={user.completedSessions} />
+      )}
+
 
       {/* Active Module Detailed Breakdown */}
       <div className="bg-surface-elevated/80 border border-border/80 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">

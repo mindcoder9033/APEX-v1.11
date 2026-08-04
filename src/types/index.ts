@@ -23,10 +23,41 @@ export interface TelemetryData {
   currentLap: number;
 }
 
+export interface TheorySection {
+  title: string;
+  content: string;
+  bulletPoints?: string[];
+  tableData?: { headers: string[]; rows: string[][] };
+  diagramCode?: string;
+}
+
+export interface SessionQuote {
+  quote: string;
+  author: string;
+}
+
+export interface QuizQuestion {
+  id: number;
+  section: 'A' | 'B' | 'C';
+  question: string;
+  options: string[];
+  correctAnswer: number;
+  explanation: string;
+}
+
+export interface LapChartCorner {
+  cornerName: string;
+  brakePoint: string;
+  turnIn: string;
+  apex: string;
+  trackOut: string;
+  suggestedGear: string;
+}
+
 export interface Session {
   id: string;
   moduleId: number;
-  sessionNumber: string; // e.g. "2.6"
+  sessionNumber: string; // e.g. "1.1"
   title: string;
   objective: string;
   car: string;
@@ -37,6 +68,14 @@ export interface Session {
   targetApexSpeed?: number;
   targetExitSpeed?: number;
   passingCriteria: string;
+  // Detailed Module Specs
+  quotes?: SessionQuote[];
+  theorySections?: TheorySection[];
+  keyTakeaways?: { takeaway: string; details: string }[];
+  debriefQuestions?: string[];
+  exerciseInstructions?: string[];
+  quizQuestions?: QuizQuestion[];
+  lapChartTemplate?: LapChartCorner[];
 }
 
 export interface Module {
@@ -49,6 +88,8 @@ export interface Module {
   recommendedCars: string[];
   sessions: Session[];
   learningObjectives: string[];
+  successCriteria?: { criterion: string; requirement: string }[];
+  phases?: { phase: string; title: string; sessions: string[]; days: string }[];
 }
 
 export interface UserProfile {
@@ -64,6 +105,9 @@ export interface UserProfile {
   currentModuleId: number;
   currentSessionId: string;
   streakDays: number;
+  quizScores?: Record<string, number>;
+  lapCharts?: Record<string, LapChartCorner[]>;
+  selfReflections?: Record<string, { rating: number; text: string }[]>;
 }
 
 export interface HardwareConfig {
@@ -96,3 +140,4 @@ export interface SessionResult {
   scorePercent: number;
   passed: boolean;
 }
+

@@ -50,14 +50,27 @@ export const CURRICULUM_DATA: Module[] = [
     bookChapter: "Chapter 1 - A Plan of Attack",
     durationDays: 30,
     sessionCount: 12,
-    focus: "Mindset, goals, fundamental framework",
+    focus: "Racing philosophy, problem-solving framework, line, exit speed, braking hierarchy",
     recommendedCars: ["Mazda MX-5 2016"],
     learningObjectives: [
-      "Understand the three fundamental racing problems",
+      "Understand the three fundamental racing problems (line, exit speed, braking)",
       "Identify the racing line on a simple track",
-      "Recognize the importance of corner exit speed",
-      "Understand basic braking concepts",
-      "Demonstrate correct line on Lime Rock - South"
+      "Recognize the importance of corner exit speed over entry speed",
+      "Understand basic threshold braking concepts",
+      "Complete 5 consistent laps on Lime Rock - South",
+      "Develop self-awareness about the 4 primary driving errors"
+    ],
+    successCriteria: [
+      { criterion: "Completion", requirement: "All 12 sessions completed" },
+      { criterion: "Practice", requirement: "Minimum 5 sessions with actual driving" },
+      { criterion: "Line Consistency", requirement: "5 clean laps on Lime Rock - South" },
+      { criterion: "Knowledge Check", requirement: "80%+ on module quiz" },
+      { criterion: "Self-Assessment", requirement: "Complete post-module reflection" }
+    ],
+    phases: [
+      { phase: "PHASE 1", title: "Foundation", days: "Days 1-7", sessions: ["1.1", "1.2", "1.3", "1.4", "1.5"] },
+      { phase: "PHASE 2", title: "Development", days: "Days 8-21", sessions: ["1.6", "1.7", "1.8", "1.9", "1.10"] },
+      { phase: "PHASE 3", title: "Consolidation", days: "Days 22-30", sessions: ["1.11", "1.12"] }
     ],
     sessions: [
       {
@@ -65,146 +78,710 @@ export const CURRICULUM_DATA: Module[] = [
         moduleId: 1,
         sessionNumber: "1.1",
         title: "Introduction to Racing Mindset",
-        objective: "Understand the 'Plan of Attack' philosophy from Skip Barber",
+        objective: "Understand race driving as a systematic problem-solving discipline, not an act of bravery",
         car: "N/A",
         track: "N/A",
-        durationMinutes: 30,
+        durationMinutes: 45,
         isTheory: true,
-        keyActivity: "Read & analyze fundamental racing framework",
-        passingCriteria: "Understand core concepts"
+        keyActivity: "Study the problem-solving framework and skill hierarchy",
+        passingCriteria: "Understand core problem-solving priority order (Line → Exit Speed → Braking)",
+        quotes: [
+          { quote: "I would take one ounce of brains over two pounds of bravado.", author: "David Loring" },
+          { quote: "You have to be willing to experiment. Once you find a line that works, you still have to keep looking for something better.", author: "Bryan Herta" }
+        ],
+        theorySections: [
+          {
+            title: "The Problem-Solving Framework",
+            content: "Racing is not about bravery—it's about solving problems systematically. Every corner presents three fundamental questions:",
+            bulletPoints: [
+              "1. Where should I drive? → The Line (1st Priority: Accuracy & Radius)",
+              "2. How fast can I exit? → Exit Speed (2nd Priority: Straightaway Velocity)",
+              "3. How do I slow down? → Braking (3rd Priority: Lap Time Refinement)"
+            ]
+          },
+          {
+            title: "The Skill Progression",
+            content: "Always approach learning in this exact sequence:",
+            tableData: {
+              headers: ["Question", "Answer", "Skill Priority"],
+              rows: [
+                ["Where do I drive?", "The line", "1st"],
+                ["How do I carry speed?", "Corner exit speed", "2nd"],
+                ["How do I slow down?", "Braking & entering", "3rd"]
+              ]
+            }
+          }
+        ],
+        keyTakeaways: [
+          { takeaway: "Racing is problem-solving", details: "Not about being fearless or taking wild risks." },
+          { takeaway: "Three fundamental problems", details: "Line, exit speed, braking—in that exact order." },
+          { takeaway: "Brains over bravado", details: "Accuracy and planning beat aggression every time." }
+        ]
       },
       {
         id: "1.2",
         moduleId: 1,
         sessionNumber: "1.2",
         title: "The Mayhem of Racing",
-        objective: "Understand the chaos of track driving & visual orientation",
+        objective: "Experience and demystify the controlled chaos of track driving through slow observation",
         car: "Mazda MX-5 2016",
         track: "Lime Rock Park - South",
-        durationMinutes: 45,
-        keyActivity: "Slow, observational lap focusing on vision ahead",
-        passingCriteria: "Maintain visual focus 300ft ahead"
+        durationMinutes: 50,
+        keyActivity: "First slow, observational lap at 30-45 MPH focusing on visual orientation",
+        passingCriteria: "Identify track reference markers and maintain visual focus 300ft ahead",
+        quotes: [
+          { quote: "It seems like chaos because the novice isn't clued in to the thinking and planning that is going on inside the helmet of the driver.", author: "Going Faster!" }
+        ],
+        theorySections: [
+          {
+            title: "Misperception vs. Reality",
+            content: "What looks like chaotic speed to an observer is carefully calculated anticipation for a trained driver:",
+            tableData: {
+              headers: ["Misperception", "Reality"],
+              rows: [
+                ["It's chaos", "It's planned and controlled"],
+                ["The driver is reacting", "The driver is anticipating"],
+                ["It's about bravery", "It's about skill and planning"],
+                ["Speed is the goal", "Control is the goal"]
+              ]
+            }
+          }
+        ],
+        exerciseInstructions: [
+          "Leave the pits and build to a comfortable, controlled speed (30-45 MPH).",
+          "Notice how the track looks at this speed without lap time pressure.",
+          "Observe track edges, elevation shifts, and curbs.",
+          "Identify reference points (curbs, trees, distance markers)."
+        ],
+        debriefQuestions: [
+          "What did you notice that surprised you?",
+          "Where was the most challenging part of the track?",
+          "How did the car feel at this slow speed?"
+        ],
+        keyTakeaways: [
+          { takeaway: "Racing is planned", details: "The driver is thinking and anticipating, not reacting." },
+          { takeaway: "Speed is earned", details: "Go fast by being accurate first." },
+          { takeaway: "Control is the goal", details: "The thrill comes from complete mastery and precision." }
+        ]
       },
       {
         id: "1.3",
         moduleId: 1,
         sessionNumber: "1.3",
         title: "The Three Abilities",
-        objective: "Identify acceleration, braking, and cornering grip limits",
+        objective: "Identify and isolate the three fundamental capabilities of a racecar on track",
         car: "Mazda MX-5 2016",
         track: "Lime Rock Park - South",
-        durationMinutes: 45,
-        keyActivity: "Separate acceleration, turn-in, and braking inputs",
-        passingCriteria: "No overlap between full braking and steering"
+        durationMinutes: 50,
+        keyActivity: "Lap exercise mentally categorizing full throttle, braking, and steering zones",
+        passingCriteria: "Zero overlap between 100% braking force and initial turn-in steering",
+        quotes: [
+          { quote: "It doesn't take much talent to hold the steering wheel straight and press the gas pedal to the floor.", author: "Going Faster!" }
+        ],
+        theorySections: [
+          {
+            title: "The Three Fundamental Capabilities",
+            content: "A car operates in three distinct states around a lap:",
+            tableData: {
+              headers: ["Ability", "What it means", "Zone on Track"],
+              rows: [
+                ["Acceleration", "Using 100% of horsepower", "Straights (70-80% of lap)"],
+                ["Braking", "Slowing the car down", "Approaching corners"],
+                ["Cornering", "Changing direction", "Through corners"]
+              ]
+            }
+          }
+        ],
+        exerciseInstructions: [
+          "Complete a lap at 40-50 MPH.",
+          "Mentally mark where you are full throttle, braking, and turning.",
+          "Note how 70-80% of the lap duration is dedicated to acceleration."
+        ],
+        debriefQuestions: [
+          "How much of the lap was at full throttle?",
+          "Where were the braking zones?",
+          "What did you notice about cornering transitions?"
+        ],
+        keyTakeaways: [
+          { takeaway: "Acceleration dominates", details: "70-80% of the lap is spent accelerating." },
+          { takeaway: "Cornering is critical", details: "Corner exit speed dictates speed down the entire next straight." },
+          { takeaway: "Braking is precise", details: "Refining brake points is the final step in lap time optimization." }
+        ]
       },
       {
         id: "1.4",
         moduleId: 1,
         sessionNumber: "1.4",
         title: "Finding the Line",
-        objective: "Learn the classic outside-inside-outside geometry",
+        objective: "Understand and practice the geometry of the outside-inside-outside racing line",
         car: "Mazda MX-5 2016",
         track: "Lime Rock Park - South",
-        durationMinutes: 45,
-        keyActivity: "Track walk + line practice hitting turn-in, apex, track-out",
-        passingCriteria: "Hit all apexes within 1 meter"
+        durationMinutes: 55,
+        keyActivity: "Hit Turn-In, Apex, and Track-Out reference points consistently",
+        passingCriteria: "Hit all apex curbs within 1 meter for 5 consecutive laps",
+        quotes: [
+          { quote: "The speed a car can attain is directly related to the radius of the arc it's on.", author: "Going Faster!" }
+        ],
+        theorySections: [
+          {
+            title: "The Three Reference Points",
+            content: "Every corner requires three precise geographical markers:",
+            tableData: {
+              headers: ["Point", "Location", "Action"],
+              rows: [
+                ["Turn-In", "Outside track edge", "Initiate wheel rotation"],
+                ["Apex", "Inside track edge", "Car reaches closest point to inside curb"],
+                ["Track-Out", "Outside track edge", "Complete arc, unwind wheel, apply full throttle"]
+              ]
+            }
+          }
+        ],
+        exerciseInstructions: [
+          "Drive at 40-55 MPH focusing strictly on accuracy over speed.",
+          "Verbalize reference points aloud: 'Turn-in... Apex... Track-out...'",
+          "Focus on Turn 1 (Classic right-hander), Turn 2 (Uphill banking), and Turn 3 (Sharp right)."
+        ],
+        debriefQuestions: [
+          "Which reference point was hardest to spot early?",
+          "Did you hit all 3 reference points on every lap?",
+          "How did hitting the apex affect your exit position?"
+        ],
+        keyTakeaways: [
+          { takeaway: "Racing line = largest radius", details: "Bigger radius allows higher cornering speed." },
+          { takeaway: "Reference points are mandatory", details: "Never guess where to turn; use fixed visual markers." },
+          { takeaway: "Accuracy before speed", details: "Master placement at 50% pace before adding speed." }
+        ]
       },
       {
         id: "1.5",
         moduleId: 1,
         sessionNumber: "1.5",
         title: "Understanding Radius",
-        objective: "Experience how corner radius dictates maximum speed",
+        objective: "Prove mathematically and practically how corner radius dictates maximum vehicle speed",
         car: "Mazda MX-5 2016",
         track: "Maple Valley - Short",
-        durationMinutes: 45,
-        keyActivity: "Practice tight vs wide radii cornering",
-        passingCriteria: "Maintain consistent cornering radius"
+        durationMinutes: 55,
+        keyActivity: "Compare apex speeds across inside, outside, and racing line arcs",
+        passingCriteria: "Demonstrate +10 MPH higher apex speed on the racing line vs. tight inside line",
+        quotes: [
+          { quote: "The bigger you make the radius, the higher the potential speed.", author: "Going Faster!" },
+          { quote: "Although you drive almost 5% further on the line, you do it 37% faster.", author: "Going Faster!" }
+        ],
+        theorySections: [
+          {
+            title: "The Cornering Speed Formula",
+            content: "Cornering velocity is bound by physics: Speed² = 15 × G × Radius",
+            tableData: {
+              headers: ["Line Option", "Arc Radius", "Max Speed", "Comparison"],
+              rows: [
+                ["Inside line", "103 ft", "39.3 MPH", "Baseline (Tightest)"],
+                ["Outside line", "130 ft", "44.1 MPH", "+12% faster"],
+                ["Racing line", "195 ft", "54.0 MPH", "+37% faster"]
+              ]
+            }
+          }
+        ],
+        exerciseInstructions: [
+          "Drive Turn 1 on the tight INSIDE line. Record apex speed (approx ~39 MPH).",
+          "Drive Turn 1 on the RACING line (outside-inside-outside). Record apex speed (~54 MPH).",
+          "Observe how the longer path is dramatically faster overall."
+        ],
+        debriefQuestions: [
+          "What was the exact speed difference between the inside line and racing line?",
+          "Did the racing line feel smoother or more abrupt?",
+          "Why does speed gain outweigh the extra distance driven?"
+        ],
+        keyTakeaways: [
+          { takeaway: "Bigger radius = higher speed", details: "You cannot bypass physical grip laws." },
+          { takeaway: "Distance penalty is worth it", details: "5% extra distance for 37% higher speed is a massive net win." },
+          { takeaway: "Maximize track width", details: "Use every inch of pavement from edge to edge." }
+        ]
       },
       {
         id: "1.6",
         moduleId: 1,
         sessionNumber: "1.6",
         title: "Corner Exit Speed",
-        objective: "Understand why exit speed governs straightaway velocity",
+        objective: "Understand why exit speed governs straightaway velocity and learn wheel unwinding",
         car: "Mazda MX-5 2016",
         track: "Watkins Glen - Short",
-        durationMinutes: 45,
-        keyActivity: "Focus on early throttle application onto straights",
-        passingCriteria: "Achieve +3 MPH top speed on main straight",
-        targetExitSpeed: 68
+        durationMinutes: 55,
+        targetExitSpeed: 68,
+        keyActivity: "Throttle timing drill exiting the final corner onto the main straight",
+        passingCriteria: "Gain +3 MPH top speed at the end of the main straight via improved exit speed",
+        quotes: [
+          { quote: "Corner exit speed determines straightaway speed.", author: "Going Faster!" },
+          { quote: "If you're accelerating and cornering, you need to increase the radius of the arc you're on. You do this by gradually unwinding the steering wheel as you exit the turn.", author: "Going Faster!" }
+        ],
+        theorySections: [
+          {
+            title: "The Math of Exit Speed",
+            content: "A small exit speed advantage compounds down the entire length of the straightaway:",
+            tableData: {
+              headers: ["Corner Exit Speed", "Straightaway Gain", "Top Speed at Brake Point", "Distance Advantage"],
+              rows: [
+                ["55 MPH", "+100 MPH", "155 MPH", "Baseline"],
+                ["57 MPH", "+100 MPH", "157 MPH", "+60 feet (4 car lengths!)"]
+              ]
+            }
+          }
+        ],
+        exerciseInstructions: [
+          "Focus on the final turn onto the main straight at Watkins Glen.",
+          "Prioritize patience on entry: get the car rotated early.",
+          "Squeeze throttle progressively while unwinding the steering wheel towards track-out.",
+          "Observe top speed at the end of the straight."
+        ],
+        debriefQuestions: [
+          "How much did a 2 MPH higher exit speed change your top speed at the end of the straight?",
+          "What happened if you applied throttle without unwinding the steering wheel?",
+          "Why is patience on entry required for a fast exit?"
+        ],
+        keyTakeaways: [
+          { takeaway: "Exit speed is king", details: "Straightaway speed is created in the corner exit." },
+          { takeaway: "Unwind steering wheel", details: "As you open the throttle, open the steering angle." },
+          { takeaway: "Slow in, fast out", details: "Never sacrifice exit speed for a rushed entry." }
+        ]
       },
       {
         id: "1.7",
         moduleId: 1,
         sessionNumber: "1.7",
         title: "Braking Fundamentals",
-        objective: "Learn initial brake application and reference points",
+        objective: "Master threshold braking pressure and establish consistent brake reference markers",
         car: "Mazda MX-5 2016",
         track: "Lime Rock Park - South",
-        durationMinutes: 45,
-        keyActivity: "Brake marker consistency practice at Turn 1",
-        passingCriteria: "Brake within +/- 5 feet of target marker"
+        durationMinutes: 55,
+        keyActivity: "Progressive brake pressure modulation & brake marker consistency drill into Turn 1",
+        passingCriteria: "Initiate braking within +/- 5 feet of target marker on 5 consecutive laps",
+        quotes: [
+          { quote: "Threshold, because to get to the 100% level of stopping power, you're at the threshold of wheel lockup, right on the edge.", author: "Going Faster!" },
+          { quote: "You need to come up with ways to approach the limit in heavy braking in a way that can whittle the time down without taking too big a bite.", author: "Going Faster!" }
+        ],
+        theorySections: [
+          {
+            title: "Braking Principles & Procedure",
+            content: "Braking slows the car while transferring weight to the front tires for steering traction:",
+            bulletPoints: [
+              "Squeeze, don't stomp: Apply pressure rapidly but progressively to load front tires.",
+              "Find the threshold: Hold pressure right at 85-90% before wheel lockup.",
+              "Reference points: Always use physical track markers (distance boards, curb starts).",
+              "The Procedure: Brake early → Find threshold limit → Move brake marker later incrementally."
+            ]
+          }
+        ],
+        exerciseInstructions: [
+          "Approach Turn 1 braking zone from high speed.",
+          "Start braking conservatively at the 150m board.",
+          "Focus on squeezing the brake pedal to threshold without locking.",
+          "Move brake point forward in 5-foot increments once consistent."
+        ],
+        debriefQuestions: [
+          "What did threshold pressure feel like through the brake pedal?",
+          "Were your brake markers consistent lap after lap?",
+          "What happens if you stomp the brake pedal abruptly?"
+        ],
+        keyTakeaways: [
+          { takeaway: "Squeeze, don't stomp", details: "Progressive pressure transfers weight cleanly to front tires." },
+          { takeaway: "Use visual markers", details: "Never brake by feel alone; rely on fixed distance markers." },
+          { takeaway: "Incremental approach", details: "Move brake markers closer to turn-in step by step." }
+        ]
       },
       {
         id: "1.8",
         moduleId: 1,
         sessionNumber: "1.8",
-        title: "The Framework in Action",
-        objective: "Integrate line, exit speed, and braking into fluid laps",
+        title: "The Framework of Fast Laps",
+        objective: "Integrate line, exit speed, and braking into a unified, fluid lap execution",
         car: "Mazda MX-5 2016",
         track: "Lime Rock Park - South",
-        durationMinutes: 45,
-        keyActivity: "Apply all three core skills simultaneously",
-        passingCriteria: "3 consecutive clean laps"
+        durationMinutes: 55,
+        keyActivity: "Full lap integration applying line, exit throttle, and threshold braking in flow",
+        passingCriteria: "3 consecutive clean laps hitting line, exit speed target, and brake markers",
+        quotes: [
+          { quote: "Line, exit speed, braking. Master them in that order, and speed will follow naturally.", author: "Going Faster!" }
+        ],
+        theorySections: [
+          {
+            title: "The Complete Lap Coding Framework",
+            content: "Visualize a lap as distinct input transition zones:",
+            tableData: {
+              headers: ["Zone", "Action", "Focus"],
+              rows: [
+                ["Straightaway", "Full Throttle (100%)", "Maximum acceleration & shift points"],
+                ["Braking Zone", "Threshold Braking", "Straight-line deceleration & weight transfer"],
+                ["Turn-In to Apex", "Trail/Release & Coast", "Radius arc geometry & apex alignment"],
+                ["Apex to Exit", "Unwind & Squeeze Throttle", "Corner exit speed onto next straight"]
+              ]
+            }
+          }
+        ],
+        exerciseInstructions: [
+          "Lap 1: Focus 100% on line placement accuracy.",
+          "Lap 2: Add focus on smooth exit throttle unwinding.",
+          "Lap 3: Add threshold braking at designated markers.",
+          "Laps 4-5: Combine all 3 skills into seamless flow."
+        ],
+        debriefQuestions: [
+          "Which of the three skills required the most mental focus?",
+          "Did combining all three feel natural or rushed?",
+          "How did your lap times compare to single-skill focus laps?"
+        ],
+        keyTakeaways: [
+          { takeaway: "Skills build sequentially", details: "Line → Exit Speed → Braking." },
+          { takeaway: "Consistency over peak speed", details: "Clean, repeatable laps yield lower average times." },
+          { takeaway: "Seamless transitions", details: "Smoothly transition between throttle, brake, and steering inputs." }
+        ]
       },
       {
         id: "1.9",
         moduleId: 1,
         sessionNumber: "1.9",
         title: "Charting a Lap",
-        objective: "Mental visualization and corner mapping exercise",
+        objective: "Develop the mental visualization discipline to map every corner before driving",
         car: "Mazda MX-5 2016",
         track: "Lime Rock Park - South",
-        durationMinutes: 45,
-        keyActivity: "Map brake points and apexes before driving",
-        passingCriteria: "100% reference point recall"
+        durationMinutes: 50,
+        keyActivity: "Complete the interactive lap chart for Lime Rock Park - South and execute on track",
+        passingCriteria: "100% recall of written lap chart parameters during driving execution",
+        quotes: [
+          { quote: "A good driver knows what needs to be done at every point on the racetrack and takes the time to develop the skill needed to make the proper moves.", author: "Going Faster!" }
+        ],
+        theorySections: [
+          {
+            title: "The Lap Planning Discipline",
+            content: "Before turning the wheel, a driver must specify 5 variables per corner:",
+            bulletPoints: [
+              "1. Brake Marker (Distance board, curbing, tree)",
+              "2. Turn-In Point (Outside track edge mark)",
+              "3. Apex Location (Inside curb geometry)",
+              "4. Track-Out Target (Outside exit edge)",
+              "5. Gear Selection (RPM powerband maintenance)"
+            ]
+          }
+        ],
+        lapChartTemplate: [
+          { cornerName: "Turn 1 (Big Bend)", brakePoint: "100m Board", turnIn: "Outer Curb Start", apex: "Mid-Curb Apex", trackOut: "Exit Curbing", suggestedGear: "3rd Gear" },
+          { cornerName: "Turn 2 (The Uphill)", brakePoint: "50m Board", turnIn: "Right Edge Marker", apex: "Banking Compression", trackOut: "Left Edge", suggestedGear: "3rd Gear" },
+          { cornerName: "Turn 3 (West Bend)", brakePoint: "75m Marker", turnIn: "Outside Curb", apex: "Inner Curb Peak", trackOut: "Outside Curbing", suggestedGear: "4th Gear" }
+        ],
+        exerciseInstructions: [
+          "Review and customize your Lap Chart template.",
+          "Drive a session reciting each corner's plan before arriving at the turn-in point.",
+          "Note any corner where actual performance deviated from the chart."
+        ],
+        debriefQuestions: [
+          "Did your physical lap match your mental lap chart?",
+          "Where did you deviate from your plan?",
+          "How did charting reduce in-car anxiety and mental overload?"
+        ],
+        keyTakeaways: [
+          { takeaway: "Plan before you drive", details: "Mental mapping eliminates hesitation." },
+          { takeaway: "Specific reference points", details: "Define exact visual markers for every single corner." },
+          { takeaway: "Refine continuously", details: "Update your chart as your pace and reference points evolve." }
+        ]
       },
       {
         id: "1.10",
         moduleId: 1,
         sessionNumber: "1.10",
         title: "Sample Run & Target Pace",
-        objective: "Follow target ghost lap to calibrate pace",
+        objective: "Calibrate driving smoothness against benchmark video/telemetry reference runs",
         car: "Mazda MX-5 2016",
         track: "Lime Rock Park - South",
-        durationMinutes: 45,
-        keyActivity: "Pacing exercise behind coach reference lap",
-        passingCriteria: "Within 2.0s of benchmark lap"
+        durationMinutes: 50,
+        keyActivity: "Pacing exercise striving for maximum input smoothness behind coach reference pace",
+        passingCriteria: "Maintain lap time consistency within 2.0 seconds of benchmark target pace",
+        quotes: [
+          { quote: "It's remarkable how something so repetitive can be so much fun.", author: "Going Faster!" },
+          { quote: "The same car, driven closer to its limits, would be some four seconds per lap faster.", author: "Going Faster!" }
+        ],
+        theorySections: [
+          {
+            title: "Attributes of a Benchmark Run",
+            content: "Fast laps appear effortless because inputs are smooth and progressive:",
+            bulletPoints: [
+              "Steering: Single continuous arc without mid-corner sawing or corrections.",
+              "Braking: Immediate rise to threshold followed by clean trail release.",
+              "Throttle: Squeezed smoothly in synchronization with unwinding steering.",
+              "Chassis Balance: Car remains settled without abrupt pitch or roll oscillations."
+            ]
+          }
+        ],
+        exerciseInstructions: [
+          "Review sample run telemetry and video cues.",
+          "Drive 5 laps concentrating on minimal steering wheel motion.",
+          "Strive for smooth, effortless pace over aggressive driving."
+        ],
+        debriefQuestions: [
+          "Where did your driving feel rushed compared to the sample run?",
+          "What effect did smoother inputs have on your lap times?",
+          "Did effortless driving feel faster or slower?"
+        ],
+        keyTakeaways: [
+          { takeaway: "Smooth is fast", details: "Aggressive inputs scrub tire speed and disrupt chassis balance." },
+          { takeaway: "Fast looks effortless", details: "The best laps feel calm and relaxed inside the cockpit." },
+          { takeaway: "Calibrate your baseline", details: "Compare your telemetry data overlays against benchmark runs." }
+        ]
       },
       {
         id: "1.11",
         moduleId: 1,
         sessionNumber: "1.11",
         title: "Diagnosing Beginner Errors",
-        objective: "Identify early apexing and abrupt steering inputs",
+        objective: "Identify, diagnose, and self-correct the four most common beginner driving mistakes",
         car: "Mazda MX-5 2016",
         track: "Lime Rock Park - South",
-        durationMinutes: 45,
-        keyActivity: "Recognize error symptoms and self-correct",
-        passingCriteria: "Correct 3 early-apex entries"
+        durationMinutes: 50,
+        keyActivity: "Diagnose early apexing, over-braking, bad downshifts, and trailing throttle oversteer",
+        passingCriteria: "Identify and self-correct 3 simulated early-apex entry errors without spinning",
+        quotes: [
+          { quote: "An early apex is by far the most common mistake that gets both novice and experienced race drivers off the racetrack.", author: "Going Faster!" }
+        ],
+        theorySections: [
+          {
+            title: "The 4 Primary Beginner Errors",
+            content: "Recognize symptoms and immediately apply the corrective driver action:",
+            tableData: {
+              headers: ["Mistake", "Symptom", "Root Cause", "Correction"],
+              rows: [
+                ["1. Early Apexing", "Running wide at exit / needing more lock", "Turned in too early", "Delay turn-in point; apex later"],
+                ["2. Over-Braking / Late Brakes", "Blowing past turn-in / lockup", "No reference point / panic", "Establish fixed brake marker early"],
+                ["3. Bad Downshifts", "Rear tire chirp / tail wiggle", "Mismatched engine revs", "Blip throttle on downshift"],
+                ["4. Careless Throttle Lifts", "Sudden rear end slide (TTO)", "Abruptly lifting gas in corner", "Maintain maintenance throttle or smooth lift"]
+              ]
+            }
+          }
+        ],
+        exerciseInstructions: [
+          "Drive a session paying close attention to corner exits.",
+          "If you run out of room at track-out, diagnose: 'I turned in too early (early apex)'.",
+          "On subsequent lap, delay turn-in by 10 feet and check track-out room."
+        ],
+        debriefQuestions: [
+          "Which of the 4 mistakes occurred most frequently in your driving?",
+          "How did delaying turn-in resolve exit space problems?",
+          "Did you experience any trailing throttle oversteer from abrupt gas lifts?"
+        ],
+        keyTakeaways: [
+          { takeaway: "Early apex is enemy #1", details: "Turning in too early forces you wide at exit." },
+          { takeaway: "Fix root causes", details: "Adjust reference points rather than forcing the steering wheel." },
+          { takeaway: "Smooth pedal releases", details: "Never snap off throttle or dump the clutch abruptly." }
+        ]
       },
       {
         id: "1.12",
         moduleId: 1,
         sessionNumber: "1.12",
-        title: "Module 1 Assessment",
-        objective: "Demonstrate mastery of fundamental line and exit speed",
+        title: "Module 1 Review & Assessment",
+        objective: "Validate comprehensive Module 1 mastery through Knowledge Check Quiz and 5-Lap Assessment",
         car: "Mazda MX-5 2016",
         track: "Lime Rock Park - South",
         durationMinutes: 60,
-        keyActivity: "10-lap timed assessment run",
-        passingCriteria: "Average lap time consistency score > 85%"
+        keyActivity: "Complete 15-question Knowledge Check Quiz, 5-lap driving assessment, and self-reflection",
+        passingCriteria: "Score >= 80% on quiz assessment AND complete 5 clean consistent laps",
+        quizQuestions: [
+          {
+            id: 1,
+            section: 'A',
+            question: "What are the three fundamental problems in race driving in order of priority?",
+            options: [
+              "Braking, Top Speed, Steering",
+              "Line, Corner Exit Speed, Braking",
+              "Entry Speed, Apex Speed, Exit Speed",
+              "Downshifting, Throttle Control, Tire Care"
+            ],
+            correctAnswer: 1,
+            explanation: "The Skip Barber framework establishes Line (1st), Corner Exit Speed (2nd), and Braking (3rd)."
+          },
+          {
+            id: 2,
+            section: 'A',
+            question: "What physical parameter dictates maximum potential cornering speed?",
+            options: [
+              "Engine Horsepower",
+              "Corner Radius of the arc",
+              "Gear Ratio",
+              "Steering Wheel Diameter"
+            ],
+            correctAnswer: 1,
+            explanation: "Speed² = 15 × G × Radius. A larger radius allows a higher cornering velocity."
+          },
+          {
+            id: 3,
+            section: 'A',
+            question: "Why is corner exit speed more important than entry speed?",
+            options: [
+              "It saves brake pad wear",
+              "It determines velocity down the entire following straightaway",
+              "It prevents front tire understeer",
+              "It looks smoother on camera"
+            ],
+            correctAnswer: 1,
+            explanation: "A 2 MPH exit speed advantage carries down the entire straight, giving a multi-car length advantage."
+          },
+          {
+            id: 4,
+            section: 'A',
+            question: "What is the classic 'outside-inside-outside' path called?",
+            options: [
+              "The Defensive Line",
+              "The Rain Line",
+              "The Racing Line",
+              "The Geometric Center Line"
+            ],
+            correctAnswer: 2,
+            explanation: "The Racing Line connects Turn-In (outside), Apex (inside), and Track-Out (outside) for maximum radius."
+          },
+          {
+            id: 5,
+            section: 'A',
+            question: "What are the three mandatory reference points for every corner?",
+            options: [
+              "Speed, RPM, Gear",
+              "Turn-In, Apex, Track-Out",
+              "Brake, Clutch, Throttle",
+              "Start, Middle, Finish"
+            ],
+            correctAnswer: 1,
+            explanation: "Every corner is defined by Turn-In, Apex, and Track-Out reference markers."
+          },
+          {
+            id: 6,
+            section: 'B',
+            question: "What is threshold braking?",
+            options: [
+              "Braking at 50% pedal pressure to save tires",
+              "100% braking right at the edge of wheel lockup",
+              "Stomping the brake pedal as fast as possible",
+              "Braking only after turn-in is complete"
+            ],
+            correctAnswer: 1,
+            explanation: "Threshold braking operates right at 85-90% pressure at the edge of tire lockup."
+          },
+          {
+            id: 7,
+            section: 'B',
+            question: "What should you do if a tire begins to lock under heavy braking?",
+            options: [
+              "Press the brake pedal harder",
+              "Turn the steering wheel sharply",
+              "Slightly relax brake pressure, then re-apply",
+              "Pull the handbrake"
+            ],
+            correctAnswer: 2,
+            explanation: "Relaxing brake pedal pressure restores tire rotation and steering control."
+          },
+          {
+            id: 8,
+            section: 'B',
+            question: "Why are visual brake markers necessary?",
+            options: [
+              "They are required by track marshals",
+              "They ensure consistent braking points lap after lap",
+              "They help cool the brakes",
+              "They indicate when to upshift"
+            ],
+            correctAnswer: 1,
+            explanation: "Fixed markers eliminate guessing and allow systematic incremental adjustment."
+          },
+          {
+            id: 9,
+            section: 'B',
+            question: "How should initial brake pedal pressure be applied?",
+            options: [
+              "Stomp abruptly",
+              "Squeeze progressively to load front tires",
+              "Pump the pedal three times",
+              "Tap gently and coast"
+            ],
+            correctAnswer: 1,
+            explanation: "Squeezing loads front tires progressively, expanding the friction limit."
+          },
+          {
+            id: 10,
+            section: 'B',
+            question: "What is 'The Procedure' for refining braking markers?",
+            options: [
+              "Brake as late as possible on Lap 1",
+              "Start conservative, find threshold, then move brake point later incrementally",
+              "Brake at the same spot regardless of speed",
+              "Never move brake markers once set"
+            ],
+            correctAnswer: 1,
+            explanation: "Start safe, establish threshold pressure, then move brake markers closer step-by-step."
+          },
+          {
+            id: 11,
+            section: 'C',
+            question: "What is the single most common mistake made by novice drivers?",
+            options: [
+              "Late turn-in",
+              "Early apexing",
+              "Braking too early",
+              "Shifting too late"
+            ],
+            correctAnswer: 1,
+            explanation: "Early apexing forces the car wide at corner exit, scrubing speed or causing off-tracks."
+          },
+          {
+            id: 12,
+            section: 'C',
+            question: "What causes Trailing Throttle Oversteer (TTO)?",
+            options: [
+              "Smoothly accelerating at exit",
+              "Abruptly lifting off the throttle mid-corner",
+              "Braking in a straight line",
+              "Upshifting on a straight"
+            ],
+            correctAnswer: 1,
+            explanation: "Lifting abruptly shifts weight off the rear tires, causing the rear end to slide out."
+          },
+          {
+            id: 13,
+            section: 'C',
+            question: "What technique is used to unwind the steering wheel at corner exit?",
+            options: [
+              "Hold steering lock fixed and floor gas",
+              "Open steering angle progressively as throttle is squeezed",
+              "Cross arms over wheel",
+              "Let go of steering wheel completely"
+            ],
+            correctAnswer: 1,
+            explanation: "As throttle opens, open steering angle towards track-out to increase exit radius."
+          },
+          {
+            id: 14,
+            section: 'C',
+            question: "What is the Golden Rule of Exit Speed?",
+            options: [
+              "Entry speed matters most",
+              "Corner exit speed determines straightaway speed",
+              "Brake as late as possible",
+              "Apex as early as possible"
+            ],
+            correctAnswer: 1,
+            explanation: "Exit speed governs top speed down the entire next straightaway."
+          },
+          {
+            id: 15,
+            section: 'C',
+            question: "What is the correct mindset for race driving according to Skip Barber?",
+            options: [
+              "Bravery and risk-taking",
+              "Systematic problem-solving",
+              "Aggressive defending",
+              "Pure instinct without planning"
+            ],
+            correctAnswer: 1,
+            explanation: "Racing is a problem-solving discipline: brains over bravado."
+          }
+        ],
+        keyTakeaways: [
+          { takeaway: "You have the framework", details: "Line → Exit Speed → Braking hierarchy established." },
+          { takeaway: "You have the tools", details: "Reference points, smooth inputs, and self-diagnostics." },
+          { takeaway: "Ready for Module 2", details: "Consolidate these fundamentals as you move to 'The Three Basics'." }
+        ]
       }
     ]
   },
